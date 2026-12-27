@@ -21,6 +21,7 @@ import FilterChip from "@/components/FilterChip";
 import StatusView from "@/components/StatusView";
 import { colors } from "@/theme";
 import { useBookedSessions } from "@/hooks/useBookedSessions";
+import { hasConflict } from "@/utils/hasConflict";
 
 const CATEGORIES: (Category | "All")[] = [
   "All",
@@ -41,11 +42,20 @@ export default function SessionsScreen() {
   const clear = useFilterStore((s) => s.clear);
   const { data, isLoading, isError, error, refetch, isRefetching } =
     useSessions();
-  const { bookings } = useBookedSessions();
+  const { bookings, bookedSessions } = useBookedSessions();
   const bookedIds = useMemo(
     () => new Set(bookings.map((b) => b.session_id)),
     [bookings],
   );
+  const conflictIds = useMemo(() => {
+    const ids = new Set<number>();
+    (data ?? []).forEach((session) => {
+      if (!bookedIds.has(session.id) && hasConflict(session, bookedSessions)) {
+        ids.add(session.id);
+      }
+    });
+    return ids;
+  }, [data, bookedIds, bookedSessions]);
 
   const filtered = useMemo(
     () => filterSessions(data ?? [], query, category),
@@ -62,10 +72,11 @@ export default function SessionsScreen() {
       <SessionCard
         session={item}
         booked={bookedIds.has(item.id)}
+        conflict={conflictIds.has(item.id)}
         onPress={handlePress}
       />
     ),
-    [handlePress, bookedIds],
+    [handlePress, bookedIds, conflictIds],
   );
 
   if (isLoading)

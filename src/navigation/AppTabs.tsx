@@ -6,6 +6,10 @@ import SessionsScreen from "@/screens/SessionsScreen";
 import MyBookingsScreen from "@/screens/MyBookingsScreen";
 import ProfileScreen from "@/screens/ProfileScreen";
 import { colors } from "@/theme";
+import { useBookings } from "@/hooks/useBookings";
+
+const { data: bookings } = useBookings();
+const count = bookings?.length ?? 0;
 const Tab = createBottomTabNavigator<TabParamList>();
 const ICONS: Record<keyof TabParamList, keyof typeof Ionicons.glyphMap> = {
   Sessions: "people",
@@ -37,6 +41,7 @@ export default function AppTabs() {
         options={{
           title: "My Bookings",
           tabBarLabel: "Bookings",
+          tabBarBadge: count > 0 ? count : undefined,
         }}
       />
       <Tab.Screen name="Profile" component={ProfileScreen} />

@@ -20,6 +20,7 @@ import SessionCard from "@/components/SessionCard";
 import FilterChip from "@/components/FilterChip";
 import StatusView from "@/components/StatusView";
 import { colors } from "@/theme";
+import { useBookedSessions } from "@/hooks/useBookedSessions";
 
 const CATEGORIES: Array<Category | "All"> = [
   "All",
@@ -40,6 +41,11 @@ export default function SessionsScreen() {
   const clear = useFilterStore((s) => s.clear);
   const { data, isLoading, isError, error, refetch, isRefetching } =
     useSessions();
+  const { bookings } = useBookedSessions();
+  const bookedIds = useMemo(
+    () => new Set(bookings.map((b) => b.session_id)),
+    [bookings],
+  );
 
   const filtered = useMemo(
     () => filterSessions(data ?? [], query, category),
@@ -53,9 +59,13 @@ export default function SessionsScreen() {
 
   const renderItem = useCallback(
     ({ item }: ListRenderItemInfo<TutorSession>) => (
-      <SessionCard session={item} booked={false} onPress={handlePress} />
+      <SessionCard
+        session={item}
+        booked={bookedIds.has(item.id)}
+        onPress={handlePress}
+      />
     ),
-    [handlePress],
+    [handlePress, bookedIds],
   );
 
   if (isLoading)
@@ -95,15 +105,7 @@ export default function SessionsScreen() {
       <FlatList
         data={filtered}
         keyExtractor={(session) => String(session.id)}
-        renderItem={({ item }) => (
-          <SessionCard
-            session={item}
-            booked={false}
-            onPress={(id) =>
-              navigation.navigate("SessionDetails", { sessionId: id })
-            }
-          />
-        )}
+        renderItem={renderItem}
         ListHeaderComponent={
           <View style={styles.headerRow}>
             <Text style={styles.count}>

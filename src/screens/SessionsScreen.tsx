@@ -1,6 +1,7 @@
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo } from "react";
 import {
   FlatList,
+  ListRenderItemInfo,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,16 +11,17 @@ import {
 } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { Category } from "@/types/tutoring";
+import { Category, TutorSession } from "@/types/tutoring";
 import { AppStackParamList } from "@/navigation/types";
 import { filterSessions } from "@/utils/filterSessions";
 import { useSessions } from "@/hooks/useSessions";
 import { useFilterStore } from "@/store/useFilterStore";
 import SessionCard from "@/components/SessionCard";
 import FilterChip from "@/components/FilterChip";
+import StatusView from "@/components/StatusView";
 import { colors } from "@/theme";
 
-const CATEGORIES: (Category | "All")[] = [
+const CATEGORIES: Array<Category | "All"> = [
   "All",
   "Programming",
   "Math",
@@ -36,18 +38,36 @@ export default function SessionsScreen() {
   const setQuery = useFilterStore((s) => s.setQuery);
   const setCategory = useFilterStore((s) => s.setCategory);
   const clear = useFilterStore((s) => s.clear);
-  const { data } = useSessions();
-  const [refreshing, setRefreshing] = useState(false);
+  const { data, isLoading, isError, error, refetch, isRefetching } =
+    useSessions();
 
   const filtered = useMemo(
     () => filterSessions(data ?? [], query, category),
     [data, query, category],
   );
 
-  const onRefresh = () => {
-    setRefreshing(true);
-    setTimeout(() => setRefreshing(false), 600);
-  };
+  const handlePress = useCallback(
+    (id: number) => navigation.navigate("SessionDetails", { sessionId: id }),
+    [navigation],
+  );
+
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<TutorSession>) => (
+      <SessionCard session={item} booked={false} onPress={handlePress} />
+    ),
+    [handlePress],
+  );
+
+  if (isLoading)
+    return <StatusView kind="loading" message="Loading sessions..." />;
+  if (isError)
+    return (
+      <StatusView
+        kind="error"
+        message={error?.message}
+        onRetry={() => refetch()}
+      />
+    );
 
   return (
     <View style={styles.container}>
@@ -97,8 +117,8 @@ export default function SessionsScreen() {
         ListEmptyComponent={
           <Text style={styles.empty}>No sessions match your search.</Text>
         }
-        refreshing={refreshing}
-        onRefresh={onRefresh}
+        refreshing={isRefetching}
+        onRefresh={() => refetch()}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={styles.list}
       />

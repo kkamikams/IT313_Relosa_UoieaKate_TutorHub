@@ -9,7 +9,7 @@ import {
 } from "react-native";
 import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppStackParamList } from "@/navigation/types";
-import { SESSIONS } from "@/data/sessions";
+import { useSessions } from "@/hooks/useSessions";
 import FormField from "@/components/FormField";
 import PrimaryButton from "@/components/PrimaryButton";
 import { BookingErrors, validateBooking } from "@/utils/validators";
@@ -18,7 +18,8 @@ import { colors } from "@/theme";
 type Props = NativeStackScreenProps<AppStackParamList, "BookSession">;
 
 export default function BookSessionScreen({ route, navigation }: Props) {
-  const session = SESSIONS.find((s) => s.id === route.params.sessionId);
+  const { data: sessions } = useSessions();
+  const session = sessions?.find((s) => s.id === route.params.sessionId);
   const [studentId, setStudentId] = useState("");
   const [topic, setTopic] = useState("");
   const [errors, setErrors] = useState<BookingErrors>({});
@@ -46,7 +47,7 @@ export default function BookSessionScreen({ route, navigation }: Props) {
         <FormField
           label="Student ID"
           value={studentId}
-          onChangetext={setStudentId}
+          onChangeText={setStudentId}
           keyboardType="number-pad"
           maxLength={10}
           placeholder="e.g. 2023301234"

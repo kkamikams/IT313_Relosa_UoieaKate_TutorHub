@@ -1,9 +1,9 @@
 import React from "react";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { AppStackParamList } from "@/navigation/types";
-import Apptabs from "@/navigation/AppTabs";
-import SessionDetailsScreen from "@/SessionDetailsScreen";
-import BookSessionScreen from "@/BookSessionScreen";
+import AppTabs from "@/navigation/AppTabs";
+import SessionDetailsScreen from "@/screens/SessionDetailsScreen";
+import BookSessionScreen from "@/screens/BookSessionScreen";
 import { colors } from "@/theme";
 
 const Stack = createNativeStackNavigator<AppStackParamList>();

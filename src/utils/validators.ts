@@ -12,3 +12,29 @@ export function validateBooking(
   }
   return errors;
 }
+
+const EMAIL = /^[^@ ]+@[^@ ]+[.][^@ ]+$/;
+
+export type AuthErrors = {
+  email?: string;
+  password?: string;
+  confirm?: string;
+};
+
+export function validateLogin(email: string, password: string): AuthErrors {
+  const errors: AuthErrors = {};
+  if (!EMAIL.test(email.trim())) errors.email = "Enter a valid email address.";
+  if (password.length < 6)
+    errors.password = "Password must be at least 6 characters.";
+  return errors;
+}
+
+export function validateRegister(
+  email: string,
+  password: string,
+  confirm: string,
+): AuthErrors {
+  const errors = validateLogin(email, password);
+  if (confirm !== password) errors.confirm = "Passwords do not match.";
+  return errors;
+}

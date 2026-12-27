@@ -22,7 +22,7 @@ import StatusView from "@/components/StatusView";
 import { colors } from "@/theme";
 import { useBookedSessions } from "@/hooks/useBookedSessions";
 
-const CATEGORIES: Array<Category | "All"> = [
+const CATEGORIES: (Category | "All")[] = [
   "All",
   "Programming",
   "Math",

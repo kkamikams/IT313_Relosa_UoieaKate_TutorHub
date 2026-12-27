@@ -8,8 +8,6 @@ import ProfileScreen from "@/screens/ProfileScreen";
 import { colors } from "@/theme";
 import { useBookings } from "@/hooks/useBookings";
 
-const { data: bookings } = useBookings();
-const count = bookings?.length ?? 0;
 const Tab = createBottomTabNavigator<TabParamList>();
 const ICONS: Record<keyof TabParamList, keyof typeof Ionicons.glyphMap> = {
   Sessions: "people",
@@ -17,6 +15,9 @@ const ICONS: Record<keyof TabParamList, keyof typeof Ionicons.glyphMap> = {
   Profile: "person-circle",
 };
 export default function AppTabs() {
+  const { data: bookings } = useBookings();
+  const count = bookings?.length ?? 0;
+
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({

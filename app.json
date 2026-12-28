@@ -12,7 +12,12 @@
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#1B1464"
       },
-      "permissions": ["CAMERA", "ACCESS_FINE_LOCATION", "POST_NOTIFICATIONS"]
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ]
     },
     "plugins": [
       [
@@ -30,6 +35,11 @@
         }
       ],
       "expo-notifications"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "848ff713-0145-4c7b-92f6-8b47ca1037b3"
+      }
+    }
   }
 }

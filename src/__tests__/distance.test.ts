@@ -1,13 +1,15 @@
 import { distanceM } from "@/utils/distance";
-
 describe("distanceM", () => {
-  it("returns zero for the same coordinates", () => {
-    expect(distanceM(8.4542, 124.6319, 8.4542, 124.6319)).toBe(0);
+  it("is zero for the same point", () => {
+    expect(distanceM(8.45, 124.63, 8.45, 124.63)).toBe(0);
   });
-
-  it("calculates a nearby distance", () => {
-    const distance = distanceM(8.4542, 124.6319, 8.4552, 124.6329);
-    expect(distance).toBeGreaterThan(140);
-    expect(distance).toBeLessThan(160);
+  it("is about 111195 meters for one degree of latitude", () => {
+    expect(distanceM(0, 0, 1, 0)).toBeCloseTo(111195, -1);
+  });
+  it("is under 200 meters for two nearby points", () => {
+    expect(distanceM(8.4542, 124.6319, 8.4546, 124.6319)).toBeLessThan(200);
+  });
+  it("is over 200 meters for points about 220 meters apart", () => {
+    expect(distanceM(8.4542, 124.6319, 8.4562, 124.6319)).toBeGreaterThan(200);
   });
 });

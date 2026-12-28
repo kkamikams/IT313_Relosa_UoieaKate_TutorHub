@@ -2,7 +2,7 @@
 
 TutorHub is a mobile app where students sign in, find peer tutoring sessions, book them, check in at the room, and set reminders.
 
-Built for IT313 (Mobile Programming), USTP CDO Campus, by [Relosa, Uoiea Kate D.], [IT3R2].
+Built for IT313 (Mobile Programming), USTP CDO Campus, by Relosa, Uoiea Kate D., IT3R2.
 
 ## Screenshots
 
@@ -107,7 +107,7 @@ Open `.env` and put in your own Supabase values (the project URL and the public 
 
 After changing `.env`, restart with `npx expo start -c`.
 
-**Demo account:** `[relosakate@gmail.com]` / `[demoAcc123*]` 
+**Demo account:** `relosakate@gmail.com` / `demoAcc123*` 
 
 ## How to run the tests
 
@@ -134,6 +134,6 @@ There are 22 tests in 6 files: unit tests for `filterSessions`, `hasConflict`, `
 
 ## Preview build
 
-Android APK (EAS preview build): [paste your EAS build link here]
+Android APK (EAS preview build): (https://expo.dev/accounts/kamikkams/projects/tutorhub/builds/ae02628e-2264-4455-8e15-b8e4167c5620)
 
 The build uses the `preview` profile in `eas.json`, which builds an APK that installs directly on an Android phone and runs without a development server.

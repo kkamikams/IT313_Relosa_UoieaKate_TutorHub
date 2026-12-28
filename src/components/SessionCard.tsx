@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { TutorSession } from "@/types/tutoring";
 import { colors } from "@/theme";
@@ -47,7 +47,7 @@ function SessionCard({
   );
 }
 
-export default SessionCard;
+export default React.memo(SessionCard);
 
 const pill = {
   fontSize: 11,
